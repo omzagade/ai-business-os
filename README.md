@@ -109,3 +109,13 @@ AI & Data Science Student | AI Automation Enthusiast
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
+## 📸 Project Screenshots
+
+### Complete Workflow
+![Workflow Overview](screenshots/workflow-overview.png)
+
+### Successful Execution
+![Successful Execution](screenshots/successful-execution.png)
+
+### CRM Dashboard
+![CRM Dashboard](screenshots/crm-dashboard.png)
