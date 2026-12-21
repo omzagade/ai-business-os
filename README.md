@@ -23,6 +23,25 @@ AI Business OS automates this process through an integrated workflow, reducing r
 - **Gmail Integration:** Creates email drafts automatically.
 - **Error Handling:** Records AI processing failures for tracking.
 
+## 🚀 Demo
+
+AI Business OS automates the customer enquiry process from start to finish.
+
+### How It Works
+
+1. A customer submits an enquiry through a webhook.
+2. The enquiry is automatically stored in Google Sheets.
+3. Google Gemini analyses the customer's requirement and identifies their intent and priority.
+4. The processed information is added to the CRM.
+5. For purchase enquiries, Gemini generates a personalised sales email.
+6. The email is saved as a Gmail draft for review.
+7. If AI processing fails, the system records the failure.
+
+### Demo Screenshots
+
+Explore the screenshots below to see the workflow, successful execution, and CRM dashboard.
+
+
 ## ⚙️ Workflow Architecture
 
 ```text
