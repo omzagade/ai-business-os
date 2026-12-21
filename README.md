@@ -41,6 +41,17 @@ AI Business OS automates the customer enquiry process from start to finish.
 
 Explore the screenshots below to see the workflow, successful execution, and CRM dashboard.
 
+## 🛠️ Technical Highlights
+
+- **Workflow Automation:** Designed multi-step automation workflows using n8n.
+- **AI Integration:** Integrated Google Gemini API for customer enquiry analysis and personalised email generation.
+- **API Integration:** Connected external services using HTTP Request nodes and REST APIs.
+- **Data Processing:** Used JavaScript and JSON parsing to structure and process AI-generated responses.
+- **CRM Automation:** Automated customer data storage and management using Google Sheets.
+- **Email Automation:** Generated personalised sales emails and saved them as Gmail drafts.
+- **Error Handling:** Implemented an error-handling branch to record failed AI processing attempts.
+- **Webhook Integration:** Built a POST webhook to receive customer enquiries automatically.
+
 
 ## ⚙️ Workflow Architecture
 
