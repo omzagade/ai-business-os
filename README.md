@@ -155,3 +155,11 @@ AI & Data Science Student | AI Automation Enthusiast
 
 ### CRM Dashboard
 ![CRM Dashboard](screenshots/crm-dashboard.png)
+
+## 🔮 Future Improvements
+
+- **Cloud Deployment:** Deploy n8n to a cloud server for continuous availability.
+- **Customer Dashboard:** Build a web-based dashboard to monitor enquiries and leads.
+- **Automated Follow-ups:** Schedule personalised follow-up emails for customers.
+- **Advanced Lead Scoring:** Improve lead prioritisation using customer behaviour and enquiry data.
+- **Business Analytics:** Generate automated reports with customer trends and sales insights.
