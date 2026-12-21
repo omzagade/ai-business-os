@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="assets/ai-business-os-banner.png" alt="AI Business OS Banner" width="100%">
+</p>
 # AI Business OS 🤖
 
 An AI-powered business automation system built using **n8n, Google Gemini, Google Sheets, and Gmail**.
