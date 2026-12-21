@@ -89,6 +89,9 @@ ai-business-os/
 ├── .gitignore
 └── .env.example
 ```
+## 📖 Documentation
+
+- [Setup Guide](docs/SETUP.md) – Installation, configuration, workflow import, and testing instructions.
 
 ## 🔐 Security
 
