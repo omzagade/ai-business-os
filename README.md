@@ -26,7 +26,11 @@ AI Business OS automates this process through an integrated workflow, reducing r
 ## 🚀 Demo
 
 AI Business OS automates the customer enquiry process from start to finish.
+### ▶️ Watch the Project Demo
 
+[![AI Business OS Demo](screenshots/workflow-overview.png)](https://youtu.be/7SeWwM4NHuc)
+
+[Watch the full AI Business OS demonstration on YouTube](https://youtu.be/7SeWwM4NHuc)
 ### How It Works
 
 1. A customer submits an enquiry through a webhook.
