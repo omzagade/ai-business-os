@@ -1,0 +1,708 @@
+{
+  "name": "AI BUSINESS OS",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "customer-enquiry",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        -464,
+        32
+      ],
+      "id": "4b71fef9-a532-4345-ac48-a494fe439100",
+      "name": "Webhook",
+      "webhookId": "4e801549-2c35-4fa0-8214-467c8c4998c7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "463a9b46-7712-4645-9b75-2e0fc90ec2b8",
+              "name": "customer.name",
+              "value": "={{ $('Webhook').item.json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "87476b9e-4522-4ce2-8b55-7b73eda84694",
+              "name": "customer.email",
+              "value": "={{ $('Webhook').item.json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "32361514-f69d-48ae-8695-b95b612819d2",
+              "name": "customer.requirement",
+              "value": "={{ $('Webhook').item.json.body.requirement }}",
+              "type": "string"
+            },
+            {
+              "id": "dda6b50c-b26c-4c6c-9f41-89c6560cc4fb",
+              "name": "customer.budget",
+              "value": "={{ $('Webhook').item.json.body.budget }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -16,
+        32
+      ],
+      "id": "6fd08984-4293-4546-8ddf-7c258129ee64",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"You are a customer enquiry analysis assistant. Analyse the following customer enquiry and return JSON containing intent, product, use_case, and priority. Customer name: {{ $json.customer.name }}. Requirement: {{ $json.customer.requirement }}. Budget: {{ $json.customer.budget }}. Return only valid JSON without markdown.\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        208,
+        32
+      ],
+      "id": "08ac9485-fc64-4c4a-980a-0dcf97b1a814",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kmwCZbDSSwfR3jzQ",
+          "name": "Header Auth account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c08c1e2e-b406-4d67-be5c-f2df2572a666",
+              "name": "=ai_analysis",
+              "value": "={{ $json.candidates[0].content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        432,
+        -64
+      ],
+      "id": "3d8d9d65-06ba-405e-8726-a825e27eeffc",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const analysis = JSON.parse($json.ai_analysis);\n\nreturn [\n  {\n    json: {\n      ...analysis\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        656,
+        -64
+      ],
+      "id": "b2f66a57-16b2-4293-9a3f-ce80a0f2a80e",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "caaf055d-b622-46ec-88a4-ae56727c64c3",
+              "leftValue": "={{ $json.Intent }}",
+              "rightValue": "purchase",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1104,
+        -64
+      ],
+      "id": "47b1bcb0-17a7-4aa7-b217-c159c175952e",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"You are a professional sales representative. Write a personalised, friendly, and professional email responding to this customer's purchase enquiry.\\n\\nCustomer name: {{ $('Webhook').item.json.body.name }}\\nCustomer email: {{ $('Webhook').item.json.body.email }}\\nRequirement: {{ $('Webhook').item.json.body.requirement }}\\nBudget: ₹{{ $('Webhook').item.json.body.budget }}\\n\\nInstructions:\\n1. Address the customer using their actual name.\\n2. Clearly acknowledge their specific requirement.\\n3. Mention their budget naturally.\\n4. Offer relevant assistance and encourage the next step.\\n5. Never use placeholders such as [Customer Name], [Product], or [Budget].\\n6. Do not invent product specifications, prices, availability, discounts, or company details.\\n7. Do not ask for information the customer has already provided.\\n8. Keep the email concise, natural, and professional.\\n\\nReturn only the email using this format:\\nSubject: A relevant subject line\\n\\nDear [actual customer name],\\n\\nEmail body\\n\\nBest regards,\\nSales Team\"\n        }\n      ]\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1328,
+        -64
+      ],
+      "id": "a04d394c-bc8b-43be-87ac-01de3098b8f3",
+      "name": "AI Sales Email Generator1",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "kmwCZbDSSwfR3jzQ",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e56d246b-8557-436f-b44b-87d1666144ee",
+              "name": "generated_email",
+              "value": "={{ $json.candidates[0].content.parts[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1552,
+        -64
+      ],
+      "id": "13f97344-b259-43b6-abda-c876e9dee489",
+      "name": "Extract Generated Email"
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "subject": "={{ $json.generated_email.split('\\n')[0].replace('Subject: ', '') }}",
+        "message": "={{ $json.generated_email.split('\\n').slice(2).join('\\n') }}",
+        "options": {
+          "sendTo": "={{ $('Webhook').item.json.body.email }}"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1776,
+        -64
+      ],
+      "id": "de6eada6-f806-4796-a967-c7447096c72b",
+      "name": "Create a draft",
+      "webhookId": "05224c43-db86-48ef-84bb-b11443fc9199",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2pu8uMbXib1cd3To",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg",
+          "mode": "list",
+          "cachedResultName": "AI Business CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "AI Business CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $('Webhook').item.json.body.email }}",
+            "Intent": "={{ $json.intent }}",
+            "Product": "={{ $json.product }}",
+            "Use Case": "={{ $json.use_case }}",
+            "Priority": "={{ $json.priority }}",
+            "Budget": "={{ $json.budget }}",
+            "Customer name": "={{ $json.customer_name }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Customer name",
+              "displayName": "Customer name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Intent",
+              "displayName": "Intent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Product",
+              "displayName": "Product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Use Case",
+              "displayName": "Use Case",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        880,
+        -64
+      ],
+      "id": "b6e26911-1fe3-445d-9880-b3d222b77b6a",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleApi": {
+          "id": "doUZCxsdIfxSScXu",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg",
+          "mode": "list",
+          "cachedResultName": "AI Business CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1661818755,
+          "mode": "list",
+          "cachedResultName": "2. Raw Enquiries",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg/edit#gid=1661818755"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Received At": "={{ $now }}",
+            "Name": "={{ $json.body.name }}",
+            "Email": "={{ $json.body.email }}",
+            "Requirement": "={{ $json.body.requirement }}",
+            "Budget": "={{ $json.body.budget }}",
+            "Status": "Received"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Received At",
+              "displayName": "Received At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Requirement",
+              "displayName": "Requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        32
+      ],
+      "id": "b6c51f4b-1677-490c-b89d-f1a2ec063d30",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleApi": {
+          "id": "doUZCxsdIfxSScXu",
+          "name": "Google Service Account account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg",
+          "mode": "list",
+          "cachedResultName": "AI Business CRM",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1661818755,
+          "mode": "list",
+          "cachedResultName": "2. Raw Enquiries",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1gh1o3m5l6SHPYALBpDvMIUqdo9tX1yuPy1krEhjMMjg/edit#gid=1661818755"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Received At": "={{ $now }}",
+            "Name": "={{ $('Webhook').item.json.body.name }}",
+            "Email": "={{ $('Webhook').item.json.body.email }}",
+            "Requirement": "={{ $('Webhook').item.json.body.requirement }}",
+            "Budget": "={{ $('Webhook').item.json.body.budget }}",
+            "Status": "AI Processing Failed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Received At",
+              "displayName": "Received At",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Requirement",
+              "displayName": "Requirement",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        128
+      ],
+      "id": "bf591a72-2634-474a-8031-ed23b0743b9e",
+      "name": "Append row in sheet2",
+      "credentials": {
+        "googleApi": {
+          "id": "doUZCxsdIfxSScXu",
+          "name": "Google Service Account account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "AI Sales Email Generator1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Sales Email Generator1": {
+      "main": [
+        [
+          {
+            "node": "Extract Generated Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Generated Email": {
+      "main": [
+        [
+          {
+            "node": "Create a draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b75f851d-a92d-4192-a984-ff6b7a91a3ca",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9d518f8dd3058041a59be0d8d84b2d54bc7594a524772fbaaf2d9b5bea423844"
+  },
+  "nodeGroups": [],
+  "id": "MPwFEFp3aPt4mBvU",
+  "tags": []
+}

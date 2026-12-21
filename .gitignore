@@ -1,0 +1,23 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Google service account credentials
+*service-account*.json
+*service_account*.json
+credentials/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+
+# n8n local data
+.n8n/
+
+# Logs and temporary files
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
