@@ -8,6 +8,9 @@ An AI-powered business automation system built using **n8n, Google Gemini, Googl
 AI Business OS automates customer enquiry processing, lead classification, CRM updates, and personalised sales email generation.
 
 ## 🚀 Project Overview
+## 🏗️ System Architecture
+
+![AI Business OS Architecture](assets/ai-business-os-architecture.png)
 
 Businesses receive customer enquiries that require manual review, classification, record keeping, and follow-up.
 
