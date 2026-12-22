@@ -118,4 +118,30 @@ Expected workflow behaviour:
 
 The default configuration runs n8n locally through Docker.
 
-The local webhook is not publicly accessible unless you configure an appropriate hosting or secure tunnelling solution.
+The local webhook is not publicly accessible unless you configure an appropriate hosting or secure tunnelling solution.\
+
+## Public Webhook Access (Cloudflare Quick Tunnel)
+
+AI Business OS can be temporarily accessed through a public HTTPS URL using Cloudflare Quick Tunnel.
+
+### Setup
+
+1. Start Docker Desktop.
+2. Ensure the n8n container is running.
+3. Open Command Prompt.
+4. Run:
+
+   `cloudflared tunnel --url http://localhost:5678`
+
+5. Copy the generated HTTPS URL ending in `.trycloudflare.com`.
+6. Use this URL with the production webhook path:
+
+   `/webhook/customer-enquiry`
+
+### Important Notes
+
+- Cloudflare Quick Tunnel provides temporary public access.
+- The computer and n8n container must remain running.
+- The tunnel URL may change when restarted.
+- The webhook is protected using Header Authentication.
+- This setup is intended for testing and demonstration, not permanent production hosting.
