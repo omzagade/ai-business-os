@@ -167,3 +167,18 @@ AI & Data Science Student | AI Automation Enthusiast
 - **Automated Follow-ups:** Schedule personalised follow-up emails for customers.
 - **Advanced Lead Scoring:** Improve lead prioritisation using customer behaviour and enquiry data.
 - **Business Analytics:** Generate automated reports with customer trends and sales insights.
+
+## 🧪 Testing & Validation
+
+AI Business OS has been tested with multiple customer enquiry scenarios.
+
+| Test Scenario | Expected Result | Status |
+|---|---|---|
+| Purchase enquiry | AI analysis and sales email generation | ✅ Passed |
+| General enquiry | Routed to False branch | ✅ Passed |
+| CRM integration | Customer data saved in Google Sheets | ✅ Passed |
+| Gemini integration | Enquiry analysed successfully | ✅ Passed |
+| Gmail integration | Sales email draft created | ✅ Passed |
+| Webhook authentication | Unauthorized requests restricted | ✅ Passed |
+
+Both purchase and general enquiry workflows have been successfully tested.
